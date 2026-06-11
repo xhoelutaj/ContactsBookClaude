@@ -1,0 +1,55 @@
+﻿@using ContactsBook.Models
+@using Microsoft.AspNetCore.Identity
+@model Dictionary<IdentityUser, IList<string>>
+
+<div class="container mt-5" style="max-width: 900px;">
+    <h2 class="fw-bold mb-4" style="color: #ef8734;">Admin Panel</h2>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="card shadow-sm border-0" style="border-radius: 12px; overflow: hidden;">
+        <table class="table table-hover align-middle mb-0">
+            <thead style="background-color: #ef8734; color: white;">
+               <tr>
+                 <th class="py-3 px-3">User Email</th>
+                  <th class="py-3 px-3">Role</th>
+                <th class="py-3 px-3"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                   <tr>
+                        <td class="px-3">@user.Key.Email</td>
+                        <td class="px-3">@string.Join(", ", user.Value)</td>
+                        <td class="px-3">
+                            <div class="d-flex gap-2 align-items-center">
+                                <form asp-action="AssignRoles" method="post" class="d-flex gap-2">
+                                    <input type="hidden" name="id" value="@user.Key.Id" />
+                                    <select name="role" class="form-select form-select-sm" style="max-width: 150px;">
+                                        <option value="Admin">Admin</option>
+                                        <option value="Reader">Reader</option>
+                                        <option value="Creator">Creator</option>
+                                        <option value="Updater">Updater</option>
+                                        <option value="Deleter">Deleter</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm" style="background-color: #ef8734; color: white; white-space: nowrap;">Assign Role</button>
+                                </form>
+                                <form asp-action="DeletePOST" method="post" id="deleteForm-@user.Key.Id">
+                                    <input type="hidden" name="id" value="@user.Key.Id" />
+                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                        
+             
+                        
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

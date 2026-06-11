@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@{
+    ViewData["Title"] = "Welcome";
+}
+
+
+<div class="d-flex flex-column align-items-center justify-content-center text-center" style="min-height: 70vh;">
+    <h1 class="display-3 fw-bold mb-3" style="color: #ef8734;">
+        Contact Book
+    </h1>
+    <p class="fs-4 text-muted mb-5">Manage your organization's contacts in one place.</p>
+
+    <div class="d-flex gap-3">
+        <a class="btn btn-lg px-4" style="background-color: #ef8734; color: white;"
+           asp-area="Identity" asp-page="/Account/Login">Log in</a>
+        <a class="btn btn-lg px-4" style="border: 2px solid #ef8734; color: #ef8734;"
+           asp-area="Identity" asp-page="/Account/Register">Register</a>
+    </div>
+</div>

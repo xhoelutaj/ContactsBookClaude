@@ -1,0 +1,44 @@
+﻿@using ContactsBook.Models
+@model Contact
+
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card shadow-sm border-0 p-4" style="border-radius: 12px;">
+        <h2 class="fw-bold mb-4" style="color: #ef8734;">View Details</h2>
+
+        <div class="mb-3">
+            <h6 class="text-muted text-uppercase mb-1" style="letter-spacing: 1px; font-size: 12px;">First Name</h6>
+            <p class="fs-5 mb-0">@Model.FirstName</p>
+        </div>
+
+        <div class="mb-3">
+            <h6 class="text-muted text-uppercase mb-1" style="letter-spacing: 1px; font-size: 12px;">Last Name</h6>
+            <p class="fs-5 mb-0">@Model.LastName</p>
+        </div>
+
+        <div id="email-container" class="mb-3">
+            @foreach (var e in Model.Emails)
+            {
+                <h6 class="text-muted text-uppercase mb-1" style="letter-spacing: 1px; font-size: 12px;">Email</h6>
+                <p class="fs-5 mb-2">@e.Email</p>
+            }
+        </div>
+
+        <div id="phone-container" class="mb-3">
+            @foreach (var p in Model.Phones)
+            {
+                <h6 class="text-muted text-uppercase mb-1" style="letter-spacing: 1px; font-size: 12px;">Phone</h6>
+                <p class="fs-5 mb-2">@p.Phone</p>
+            }
+        </div>
+
+        <div id="address-container" class="mb-3">
+            @foreach (var a in Model.Addresses)
+            {
+                <h6 class="text-muted text-uppercase mb-1" style="letter-spacing: 1px; font-size: 12px;">Address</h6>
+                <p class="fs-5 mb-2">@a.Address</p>
+            }
+        </div>
+
+        <a href="/Contact/Index" class="btn btn-outline-secondary mt-2" style="width: fit-content;">Back</a>
+    </div>
+</div>
