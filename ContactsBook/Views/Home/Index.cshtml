@@ -1,4 +1,4 @@
-﻿@{
+@{
     ViewData["Title"] = "Home Page";
 }
 
@@ -7,16 +7,29 @@
 }
 
 
-<div class="d-flex flex-column align-items-center justify-content-center text-center" style="min-height: 70vh;">
-    <h1 class="display-3 fw-bold mb-3" style="color: #ef8734;">
-        Contact Book
-    </h1>
-    <p class="fs-4 text-muted mb-5">Manage your organization's contacts in one place.</p>
+<div class="hero">
+    <div class="hero-halo" aria-hidden="true"></div>
+    <div class="hero-halo hero-halo--2" aria-hidden="true"></div>
 
-    <div class="d-flex gap-3">
-        <a class="btn btn-lg px-4" style="background-color: #ef8734; color: white;"
+    <div class="float-book-wrap" aria-hidden="true">
+        <div class="float-book">
+            <div class="fb-spine"></div>
+            <div class="fb-pages"></div>
+            <div class="fb-cover"><span class="fb-monogram">C</span></div>
+        </div>
+        <div class="float-book-shadow"></div>
+    </div>
+
+    <span class="eyebrow">Your people, beautifully kept</span>
+
+    <h1 class="hero-title text-gradient" data-split>Contact Book</h1>
+
+    <p class="hero-sub">Manage your organization's contacts in one place — bound in a book that feels alive.</p>
+
+    <div class="hero-ctas">
+        <a class="btn btn-lg btn-hero px-4"
            asp-area="Identity" asp-page="/Account/Login">Log in</a>
-        <a class="btn btn-lg px-4" style="border: 2px solid #ef8734; color: #ef8734;"
+        <a class="btn btn-lg btn-ghost px-4"
            asp-area="Identity" asp-page="/Account/Register">Register</a>
     </div>
 </div>

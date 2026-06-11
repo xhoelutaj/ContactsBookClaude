@@ -1,14 +1,21 @@
-﻿
-<div class="container mt-5" style="max-width: 500px;">
-    <div class="card shadow-sm border-0 p-4 text-center" style="border-radius: 12px;">
-        <h2 class="fw-bold mb-2" style="color: #ef8734;">Export Contacts</h2>
+
+<div class="container mt-5" style="max-width: 560px;" data-reveal>
+    <div class="card glass-panel panel-pad text-center">
+        <span class="eyebrow mx-auto">Carry the book with you</span>
+        <h2 class="page-title text-gradient mb-2">Export Contacts</h2>
         <p class="text-muted mb-4">Choose a format to export</p>
 
         <div class="d-flex flex-column gap-3">
-            <a asp-action="ExportCSV" asp-route-search="@ViewBag.Search" asp-route-field="@ViewBag.Field" class="btn btn-lg" style="background-color: #ef8734; color: white;">Export as .CSV</a>
-            <a asp-action="ExportExcel" asp-route-search="@ViewBag.Search" asp-route-field="@ViewBag.Field" class="btn btn-lg" style="border: 2px solid #ef8734; color: #ef8734;">Export as .XLSX</a>
+            <a asp-action="ExportCSV" asp-route-search="@ViewBag.Search" asp-route-field="@ViewBag.Field" class="btn btn-hero export-choice" data-rv>
+                <span class="export-ico">&#128196;</span>
+                Export as .CSV
+            </a>
+            <a asp-action="ExportExcel" asp-route-search="@ViewBag.Search" asp-route-field="@ViewBag.Field" class="btn btn-outline-secondary export-choice" data-rv>
+                <span class="export-ico">&#128202;</span>
+                Export as .XLSX
+            </a>
         </div>
 
-        <a href="/Contact/Index" class="btn btn-outline-secondary mt-4" style="width: fit-content; margin: 0 auto;">Back</a>
+        <a href="/Contact/Index" class="btn btn-outline-secondary mt-4" style="width: fit-content; margin: 0 auto;" data-rv>&#8249; Back</a>
     </div>
 </div>

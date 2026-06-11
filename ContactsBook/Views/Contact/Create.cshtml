@@ -1,42 +1,43 @@
-﻿@using ContactsBook.Models
+@using ContactsBook.Models
 @model Contact
 
-<div class="container mt-5" style="max-width: 600px;">
-    <div class="card shadow-sm border-0 p-4" style="border-radius: 12px;">
-        <h2 class="fw-bold mb-4" style="color: #ef8734;">Create Contact</h2>
+<div class="container mt-5 sheet-card" data-reveal>
+    <div class="card glass-panel panel-pad" data-tilt>
+        <span class="eyebrow">A new page in the book</span>
+        <h2 class="page-title text-gradient mb-4">Create Contact</h2>
 
         <div asp-validation-summary="All" class="text-danger mb-3"></div>
 
         <form asp-action="Create" method="post">
-            <div class="mb-3">
+            <div class="mb-3" data-rv>
                 <label class="form-label text-muted">First Name</label>
                 <input asp-for="FirstName" class="form-control" placeholder="First Name" />
                 <span asp-validation-for="FirstName" class="text-danger"></span>
             </div>
 
-            <div class="mb-3">
+            <div class="mb-3" data-rv>
                 <label class="form-label text-muted">Last Name</label>
                 <input asp-for="LastName" class="form-control" placeholder="Last Name" />
                 <span asp-validation-for="LastName" class="text-danger"></span>
             </div>
 
-            <div id="email-container" class="mb-3">
+            <div id="email-container" class="mb-3" data-rv>
                 <label class="form-label text-muted">Emails</label>
                 <input name="emails" class="form-control" placeholder="Email" />
             </div>
 
-            <div id="phone-container" class="mb-3">
+            <div id="phone-container" class="mb-3" data-rv>
                 <label class="form-label text-muted">Phones</label>
                 <input name="phones" class="form-control" placeholder="Phone" />
             </div>
 
-            <div id="address-container" class="mb-3">
+            <div id="address-container" class="mb-3" data-rv>
                 <label class="form-label text-muted">Addresses</label>
                 <input name="addresses" class="form-control" placeholder="Address" />
             </div>
 
-            <div class="d-flex gap-2 mt-3">
-                <button type="submit" class="btn" style="background-color: #ef8734; color: white;">Save Contact</button>
+            <div class="d-flex gap-2 mt-4" data-rv>
+                <button type="submit" class="btn btn-hero">Save Contact</button>
                 <a href="/Contact/Index" class="btn btn-outline-secondary">Cancel</a>
             </div>
         </form>
