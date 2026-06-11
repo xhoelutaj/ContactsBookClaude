@@ -1,44 +1,51 @@
-﻿@using ContactsBook.Models
+@using ContactsBook.Models
 @model Contact
 
-<div class="container mt-5" style="max-width: 600px;">
-    <div class="card shadow-sm border-0 p-4" style="border-radius: 12px;">
-        <h2 class="fw-bold mb-4" style="color: #ef8734;">View Details</h2>
+<div class="container mt-5 sheet-card" data-reveal>
+    <div class="card glass-panel panel-pad" data-tilt>
+        <span class="eyebrow">From the book</span>
+        <h2 class="page-title text-gradient mb-4">View Details</h2>
 
-        <div class="mb-3">
-            <h6 class="text-muted text-uppercase mb-1" style="letter-spacing: 1px; font-size: 12px;">First Name</h6>
-            <p class="fs-5 mb-0">@Model.FirstName</p>
+        <div class="detail-row" data-rv>
+            <h6 class="detail-label">First Name</h6>
+            <p class="detail-value">@Model.FirstName</p>
         </div>
 
-        <div class="mb-3">
-            <h6 class="text-muted text-uppercase mb-1" style="letter-spacing: 1px; font-size: 12px;">Last Name</h6>
-            <p class="fs-5 mb-0">@Model.LastName</p>
+        <div class="detail-row" data-rv>
+            <h6 class="detail-label">Last Name</h6>
+            <p class="detail-value">@Model.LastName</p>
         </div>
 
-        <div id="email-container" class="mb-3">
+        <div id="email-container" data-rv>
             @foreach (var e in Model.Emails)
             {
-                <h6 class="text-muted text-uppercase mb-1" style="letter-spacing: 1px; font-size: 12px;">Email</h6>
-                <p class="fs-5 mb-2">@e.Email</p>
+                <div class="detail-row">
+                    <h6 class="detail-label">Email</h6>
+                    <p class="detail-value">@e.Email</p>
+                </div>
             }
         </div>
 
-        <div id="phone-container" class="mb-3">
+        <div id="phone-container" data-rv>
             @foreach (var p in Model.Phones)
             {
-                <h6 class="text-muted text-uppercase mb-1" style="letter-spacing: 1px; font-size: 12px;">Phone</h6>
-                <p class="fs-5 mb-2">@p.Phone</p>
+                <div class="detail-row">
+                    <h6 class="detail-label">Phone</h6>
+                    <p class="detail-value">@p.Phone</p>
+                </div>
             }
         </div>
 
-        <div id="address-container" class="mb-3">
+        <div id="address-container" data-rv>
             @foreach (var a in Model.Addresses)
             {
-                <h6 class="text-muted text-uppercase mb-1" style="letter-spacing: 1px; font-size: 12px;">Address</h6>
-                <p class="fs-5 mb-2">@a.Address</p>
+                <div class="detail-row">
+                    <h6 class="detail-label">Address</h6>
+                    <p class="detail-value">@a.Address</p>
+                </div>
             }
         </div>
 
-        <a href="/Contact/Index" class="btn btn-outline-secondary mt-2" style="width: fit-content;">Back</a>
+        <a href="/Contact/Index" class="btn btn-outline-secondary mt-4" style="width: fit-content;" data-rv>&#8249; Back to the book</a>
     </div>
 </div>

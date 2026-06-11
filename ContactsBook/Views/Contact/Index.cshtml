@@ -1,25 +1,21 @@
-﻿@using ContactsBook.Models
+@using ContactsBook.Models
 @model List<Contact>
 
-<div class="container mt-5" style="max-width: 900px;">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold mb-0" style="color: #ef8734;">Contacts</h2>
-        <div class="d-flex gap-2">
-            @if (User.IsInRole("Admin") || User.IsInRole("Creator"))
-            {
-                <a href="/Contact/Create" class="btn" style="background-color: #ef8734; color: white;">Create New Contact</a>
-            }
-            @if (User.IsInRole("Admin"))
-            {
-                <a asp-action="Export" asp-route-search="@ViewBag.Search" asp-route-field="@ViewBag.Field" class="btn btn-outline-secondary">Export</a>
-            }
-        </div>
+@{
+    string? searchTerm = ViewBag.Search as string;
+    string? searchField = ViewBag.Field as string;
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="text-center mb-2" data-reveal>
+        <span class="eyebrow">Bound &amp; kept since forever</span>
+        <h2 class="page-title text-gradient mb-0">The Book of Contacts</h2>
     </div>
 
-  
-    
-        <form class="d-flex gap-2 mb-4">
-            <input name="search" class="form-control" placeholder="Search..." style="max-width: 250px;" />
+    <div class="contacts-toolbar" data-reveal>
+        <form class="search-form d-flex gap-2">
+            <input name="search" class="form-control" placeholder="Search the book..." style="max-width: 250px;" />
             <select name="field" class="form-select" style="max-width: 150px;">
                 <option value="Name">Name</option>
                 <option value="Email">Email</option>
@@ -28,41 +24,119 @@
             </select>
             <button type="submit" class="btn btn-outline-secondary">Search</button>
         </form>
-    
 
-    <div class="card shadow-sm border-0" style="border-radius: 12px; overflow: hidden;">
-        <table class="table table-hover align-middle mb-0">
-            <thead style="background-color: #ef8734; color: white;">
-                <tr>
-                    <th class="py-3 px-3">First Name</th>
-                    <th class="py-3 px-3">Last Name</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var cont in Model)
-                {
-                    <tr>
-                        <td class="px-3">@cont.FirstName</td>
-                        <td class="px-3">@cont.LastName</td>
+        <div class="d-flex gap-2 align-items-center flex-wrap">
+            @if (!string.IsNullOrEmpty(searchTerm))
+            {
+                <span class="filter-chip">
+                    @(string.IsNullOrEmpty(searchField) ? "Search" : searchField): &ldquo;@searchTerm&rdquo;
+                    <a asp-action="Index">clear</a>
+                </span>
+            }
+            @if (User.IsInRole("Admin") || User.IsInRole("Creator"))
+            {
+                <a href="/Contact/Create" class="btn btn-hero">+ New Contact</a>
+            }
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Export" asp-route-search="@ViewBag.Search" asp-route-field="@ViewBag.Field" class="btn btn-outline-secondary">Export</a>
+            }
+        </div>
+    </div>
 
-                        <td class="text-end px-3" style="white-space: nowrap">
-                            @if (User.IsInRole("Admin") || User.IsInRole("Updater") || User.IsInRole("Deleter") || User.IsInRole("Creator") || User.IsInRole("Reader"))
-                            {
-                                <a asp-action="Read" asp-route-id="@cont.Id" class="btn btn-outline-secondary btn-sm">View Details</a>
-                            }
-                            @if (User.IsInRole("Admin") || User.IsInRole("Updater"))
-                            {
-                                <a asp-action="Update" asp-route-id="@cont.Id" class="btn btn-success btn-sm">Update</a>
-                            }
-                            @if (User.IsInRole("Admin") || User.IsInRole("Deleter"))
-                            {
-                                <a asp-action="Delete" asp-route-id="@cont.Id" class="btn btn-danger btn-sm">Delete</a>
-                            }
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+    <!-- ======== the real book (JS-driven, wide screens) ======== -->
+    <div class="book-zone">
+        <div class="book-scene">
+            <div class="book" id="contactsBook">
+                <div class="book-shadow" aria-hidden="true"></div>
+                <div class="book-back" aria-hidden="true"></div>
+                <div class="stack stack-left" aria-hidden="true"></div>
+                <div class="stack stack-right" aria-hidden="true"></div>
+
+                <div class="page page-left">
+                    <div class="page-inner" id="pageLeft"></div>
+                    <button type="button" class="page-corner corner-prev" id="cornerPrev" aria-label="Previous page"></button>
+                </div>
+                <div class="page page-right">
+                    <div class="page-inner" id="pageRight"></div>
+                    <button type="button" class="page-corner corner-next" id="cornerNext" aria-label="Next page"></button>
+                </div>
+
+                <div class="flip-sheet" id="flipSheet" aria-hidden="true">
+                    <div class="sheet-face sheet-front"><div class="page-inner"></div></div>
+                    <div class="sheet-face sheet-back"><div class="page-inner"></div></div>
+                </div>
+
+                <div class="book-spine" aria-hidden="true"></div>
+                <div class="ribbon" aria-hidden="true"></div>
+
+                <div class="book-cover">
+                    <div class="cover-face cover-front">
+                        <span class="cover-emblem">C</span>
+                        <span class="cover-title">Contacts</span>
+                        <span class="cover-sub">address book</span>
+                        <span class="cover-hint">click to open</span>
+                    </div>
+                    <div class="cover-face cover-back"></div>
+                </div>
+
+                <div class="book-tabs" id="bookTabs"></div>
+            </div>
+        </div>
+
+        <div class="book-controls">
+            <button type="button" class="book-nav-btn" id="bkPrev" aria-label="Previous spread">&#8249;</button>
+            <span class="book-indicator" id="bkIndicator">1 / 1</span>
+            <button type="button" class="book-nav-btn" id="bkNext" aria-label="Next spread">&#8250;</button>
+        </div>
+    </div>
+
+    <!-- ==== flat list: data source for the book + small-screen / no-JS fallback ==== -->
+    <div id="contact-source" class="contact-source">
+        @foreach (var cont in Model)
+        {
+            var firstPhone = cont.Phones?.FirstOrDefault()?.Phone;
+            var firstEmail = cont.Emails?.FirstOrDefault()?.Email;
+
+            <article class="contact-entry" data-first="@cont.FirstName" data-last="@cont.LastName">
+                <div class="entry-main">
+                    <h3 class="entry-name">@cont.FirstName @cont.LastName</h3>
+                    <div class="entry-meta">
+                        @if (!string.IsNullOrEmpty(firstPhone))
+                        {
+                            <span><span class="mi">&#9742;</span> @firstPhone</span>
+                        }
+                        @if (!string.IsNullOrEmpty(firstEmail))
+                        {
+                            <span><span class="mi">&#9993;</span> @firstEmail</span>
+                        }
+                    </div>
+                </div>
+                <div class="entry-actions">
+                    @if (User.IsInRole("Admin") || User.IsInRole("Updater") || User.IsInRole("Deleter") || User.IsInRole("Creator") || User.IsInRole("Reader"))
+                    {
+                        <a asp-action="Read" asp-route-id="@cont.Id" class="btn btn-outline-secondary btn-sm">View Details</a>
+                    }
+                    @if (User.IsInRole("Admin") || User.IsInRole("Updater"))
+                    {
+                        <a asp-action="Update" asp-route-id="@cont.Id" class="btn btn-success btn-sm">Update</a>
+                    }
+                    @if (User.IsInRole("Admin") || User.IsInRole("Deleter"))
+                    {
+                        <a asp-action="Delete" asp-route-id="@cont.Id" class="btn btn-danger btn-sm">Delete</a>
+                    }
+                </div>
+            </article>
+        }
+        @if (Model.Count == 0)
+        {
+            <div class="glass-panel panel-pad text-center no-contacts-flat">
+                <p class="mb-0 text-muted">No contacts yet.</p>
+            </div>
+        }
     </div>
 </div>
+
+@section Scripts {
+    <script src="~/js/book.js" asp-append-version="true"></script>
+}
