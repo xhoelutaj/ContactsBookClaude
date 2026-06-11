@@ -1,0 +1,68 @@
+﻿@using ContactsBook.Models
+@model List<Contact>
+
+<div class="container mt-5" style="max-width: 900px;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0" style="color: #ef8734;">Contacts</h2>
+        <div class="d-flex gap-2">
+            @if (User.IsInRole("Admin") || User.IsInRole("Creator"))
+            {
+                <a href="/Contact/Create" class="btn" style="background-color: #ef8734; color: white;">Create New Contact</a>
+            }
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Export" asp-route-search="@ViewBag.Search" asp-route-field="@ViewBag.Field" class="btn btn-outline-secondary">Export</a>
+            }
+        </div>
+    </div>
+
+  
+    
+        <form class="d-flex gap-2 mb-4">
+            <input name="search" class="form-control" placeholder="Search..." style="max-width: 250px;" />
+            <select name="field" class="form-select" style="max-width: 150px;">
+                <option value="Name">Name</option>
+                <option value="Email">Email</option>
+                <option value="Phone">Phone</option>
+                <option value="Address">Address</option>
+            </select>
+            <button type="submit" class="btn btn-outline-secondary">Search</button>
+        </form>
+    
+
+    <div class="card shadow-sm border-0" style="border-radius: 12px; overflow: hidden;">
+        <table class="table table-hover align-middle mb-0">
+            <thead style="background-color: #ef8734; color: white;">
+                <tr>
+                    <th class="py-3 px-3">First Name</th>
+                    <th class="py-3 px-3">Last Name</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var cont in Model)
+                {
+                    <tr>
+                        <td class="px-3">@cont.FirstName</td>
+                        <td class="px-3">@cont.LastName</td>
+
+                        <td class="text-end px-3" style="white-space: nowrap">
+                            @if (User.IsInRole("Admin") || User.IsInRole("Updater") || User.IsInRole("Deleter") || User.IsInRole("Creator") || User.IsInRole("Reader"))
+                            {
+                                <a asp-action="Read" asp-route-id="@cont.Id" class="btn btn-outline-secondary btn-sm">View Details</a>
+                            }
+                            @if (User.IsInRole("Admin") || User.IsInRole("Updater"))
+                            {
+                                <a asp-action="Update" asp-route-id="@cont.Id" class="btn btn-success btn-sm">Update</a>
+                            }
+                            @if (User.IsInRole("Admin") || User.IsInRole("Deleter"))
+                            {
+                                <a asp-action="Delete" asp-route-id="@cont.Id" class="btn btn-danger btn-sm">Delete</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
