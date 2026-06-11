@@ -1,35 +1,38 @@
-﻿@page
+@page
 @model RegisterModel
 @{
     ViewData["Title"] = "Register";
 }
 
-<div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 75vh;">
-    <div class="card shadow-sm border-0 p-4" style="max-width: 400px; width: 100%; border-radius: 12px;">
-        <h1 class="text-center fw-bold mb-4" style="color: #ef8734;">Register</h1>
+<div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 75vh;" data-reveal>
+    <div class="card glass-panel p-4" style="max-width: 420px; width: 100%;" data-tilt>
+        <div class="text-center">
+            <span class="eyebrow mx-auto">Join the book</span>
+        </div>
+        <h1 class="text-center page-title text-gradient mb-4">Register</h1>
 
         <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
 
-            <div class="form-floating mb-3">
+            <div class="form-floating mb-3" data-rv>
                 <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
                 <label asp-for="Input.Email">Email</label>
                 <span asp-validation-for="Input.Email" class="text-danger"></span>
             </div>
 
-            <div class="form-floating mb-3">
+            <div class="form-floating mb-3" data-rv>
                 <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
                 <label asp-for="Input.Password">Password</label>
                 <span asp-validation-for="Input.Password" class="text-danger"></span>
             </div>
 
-            <div class="form-floating mb-3">
+            <div class="form-floating mb-3" data-rv>
                 <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
                 <label asp-for="Input.ConfirmPassword">Confirm Password</label>
                 <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
             </div>
 
-            <button id="registerSubmit" type="submit" class="w-100 btn btn-lg" style="background-color: #ef8734; color: white;">Register</button>
+            <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-hero" data-rv>Register</button>
         </form>
     </div>
 </div>
